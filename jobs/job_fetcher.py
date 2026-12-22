@@ -26,7 +26,7 @@ ROLE_KEYWORDS = [
     "principal", "staff", "lead", "architect", "engineering manager", "tech lead"
 ]
 TECH_KEYWORDS = [
-    "java", "spring", "microservices", "backend", "distributed", "aws", "kubernetes","spring boot", "j2ee", "java17", "docker", "datadog"
+    "java", "spring", "microservices", "backend", "distributed", "aws", "kubernetes"
 ]
 INDIA_KEYWORDS = [
     "india", "apac", "bengaluru", "bangalore", "chennai", "hyderabad",
@@ -55,7 +55,6 @@ def is_relevant(title: str, location: str, description: str) -> bool:
     t = title.lower()
     loc = location.lower()
     desc = strip_html(description)
-    combined = f"{t} {loc} {desc}"
 
     has_role = any(k in t for k in ROLE_KEYWORDS)
     has_tech = any(k in t or k in desc[:2500] for k in TECH_KEYWORDS)
@@ -64,7 +63,6 @@ def is_relevant(title: str, location: str, description: str) -> bool:
         "remote" in loc and "india" in desc[:1500]
     )
 
-    # Exclude explicitly US/EU-only remote tags
     us_only = any(
         bad in loc
         for bad in ["us only", "usa only", "united states only", "north america only", "emea only"]
@@ -74,7 +72,8 @@ def is_relevant(title: str, location: str, description: str) -> bool:
 
 
 def scan_greenhouse(slug: str) -> list[dict]:
-    data = fetch_json(f"https://greenhouse.io{slug}/jobs?content=true")
+    url = f"https://greenhouse.io{slug}/jobs?content=true"
+    data = fetch_json(url)
     if not data:
         return []
     matches = []
@@ -94,7 +93,8 @@ def scan_greenhouse(slug: str) -> list[dict]:
 
 
 def scan_lever(slug: str) -> list[dict]:
-    data = fetch_json(f"https://lever.co{slug}?mode=json")
+    url = f"https://lever.co{slug}?mode=json"
+    data = fetch_json(url)
     if not isinstance(data, list):
         return []
     matches = []
@@ -114,7 +114,8 @@ def scan_lever(slug: str) -> list[dict]:
 
 
 def scan_ashby(slug: str) -> list[dict]:
-    data = fetch_json(f"https://ashbyhq.com{slug}")
+    url = f"https://ashbyhq.com{slug}"
+    data = fetch_json(url)
     if not data:
         return []
     matches = []
