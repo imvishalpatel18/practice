@@ -30,6 +30,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
-          git add seen_jobs.json
+          git add jobs/seen_jobs.json
           git diff --staged --quiet || git commit -m "Update seen jobs"
           git push
