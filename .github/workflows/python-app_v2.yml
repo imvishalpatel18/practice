@@ -24,7 +24,7 @@ jobs:
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-        run: python job_fetcher.py
+        run: python jobs/job_fetcher.py
 
       - name: Save seen job IDs
         run: |
