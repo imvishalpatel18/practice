@@ -26,7 +26,7 @@ ROLE_KEYWORDS = [
     "principal", "staff", "lead", "architect", "engineering manager", "tech lead"
 ]
 TECH_KEYWORDS = [
-    "java", "spring", "microservices", "backend", "distributed", "aws", "kubernetes"
+    "java", "spring", "microservices", "backend", "distributed", "aws", "kubernetes","spring boot", "j2ee", "java17", "docker", "datadog"
 ]
 INDIA_KEYWORDS = [
     "india", "apac", "bengaluru", "bangalore", "chennai", "hyderabad",
