@@ -1,0 +1,35 @@
+name: Daily Remote Job Digest
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # Runs every day at 8:30 AM IST (03:00 UTC)
+  workflow_dispatch:     # Allows manual 1-click test runs in GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-and-email:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run ATS job fetcher
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python job_fetcher.py
+
+      - name: Save seen job IDs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add seen_jobs.json
+          git diff --staged --quiet || git commit -m "Update seen jobs"
+          git push
