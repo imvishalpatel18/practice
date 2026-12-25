@@ -1,8 +1,6 @@
 name: Daily Remote Job Digest
 
 on:
-  schedule:
-    - cron: '0 3 * * *' # Runs every day at 8:30 AM IST (03:00 UTC)
   workflow_dispatch:     # Allows manual 1-click test runs in GitHub
 
 permissions:
